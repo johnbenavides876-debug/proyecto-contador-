@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="VariablesMetodosEstaticos" default="run" basedir=".">
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="main.class" value="vista.Main"/>
+
+    <target name="compile" description="Compila el código fuente">
+        <mkdir dir="${build.dir}/classes"/>
+        <javac srcdir="${src.dir}" destdir="${build.dir}/classes" includeantruntime="false" encoding="UTF-8"/>
+    </target>
+
+    <target name="jar" depends="compile" description="Genera el archivo JAR">
+        <mkdir dir="${build.dir}/jar"/>
+        <jar destfile="${build.dir}/jar/${ant.project.name}.jar" basedir="${build.dir}/classes">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="run" depends="compile" description="Ejecuta el programa">
+        <java classname="${main.class}" classpath="${build.dir}/classes" fork="true"/>
+    </target>
+
+    <target name="clean" description="Borra los archivos compilados">
+        <delete dir="${build.dir}"/>
+    </target>
+</project>
